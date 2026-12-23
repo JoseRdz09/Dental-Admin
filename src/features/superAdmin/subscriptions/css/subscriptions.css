@@ -1,0 +1,64 @@
+.subscriptions-main { min-inline-size: 0; }
+
+.subscription-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-block-end: .9rem;
+}
+
+.subscription-views .org-button[aria-pressed="true"] {
+  border-color: var(--super-admin-selection);
+  background: var(--super-admin-accent);
+  color: var(--super-admin-primary);
+}
+
+.subscription-views .org-button[aria-pressed="true"]:hover {
+  background: var(--super-admin-avatar-background);
+}
+
+.subscription-table-scroll { overflow-x: auto; }
+.subscription-table { min-inline-size: 49rem; }
+.subscription-table time { white-space: nowrap; }
+
+.subscription-detail {
+  display: block;
+  margin-block-start: .2rem;
+  color: var(--super-admin-muted);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.subscription-status--active { background: #e7f3e6; color: #28533a; }
+.subscription-status--scheduled { background: #e9eff8; color: #324c75; }
+.subscription-status--expired { background: #f7efdc; color: #694b1b; }
+.subscription-status--cancelled { background: #f8eae7; color: #873d37; }
+
+.subscription-organization {
+  display: grid;
+  gap: .65rem;
+}
+
+.subscription-plan-field p {
+  margin: .25rem 0;
+  color: var(--super-admin-muted);
+}
+
+.subscription-organization select,
+.subscription-plan-field select {
+  inline-size: 100%;
+  min-block-size: 2.65rem;
+  padding: .5rem .65rem;
+  border: 1px solid var(--super-admin-border);
+  border-radius: .5rem;
+  background: var(--super-admin-surface);
+  color: var(--super-admin-primary);
+  font: inherit;
+}
+
+.subscription-picker-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+}

@@ -1,0 +1,199 @@
+.plans-page {
+  inline-size: min(100%, 85rem);
+  min-inline-size: 0;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 3.75rem);
+}
+
+.plans-heading,
+.plans-toolbar,
+.plans-pagination,
+.plans-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.plans-heading { margin-block-end: 1.6rem; align-items: end; }
+.plans-heading h1 { margin: 0 0 .35rem; font: 700 clamp(2.25rem, 5vw, 3.5rem)/1.06 var(--super-admin-font); letter-spacing: -.045em; }
+.plans-heading p, .plan-muted, .plan-prices dt, .plans-pagination > span { color: var(--super-admin-muted); }
+.plans-page :is(h1, h2, h3) { color: var(--super-admin-primary); overflow-wrap: anywhere; }
+
+.plan-button, .plan-icon-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-block-size: 2.5rem;
+  padding: .45rem .8rem;
+  border: 1px solid var(--super-admin-border);
+  border-radius: .5rem;
+  background: var(--super-admin-surface);
+  color: var(--super-admin-primary);
+  font: 650 .875rem/1.3 var(--super-admin-font);
+  cursor: pointer;
+}
+
+.plan-button:not(.plan-button--primary):hover:not(:disabled), .plan-icon-button:hover:not(:disabled) { border-color: var(--super-admin-selection); background: var(--super-admin-background); }
+.plan-button--primary { border-color: var(--super-admin-primary); background: var(--super-admin-primary); color: var(--super-admin-surface); }
+.plan-button--primary:hover:not(:disabled) { border-color: var(--super-admin-primary-hover); background: var(--super-admin-primary-hover); }
+.plan-icon-button { min-inline-size: 2.5rem; padding: .3rem; font-size: 1.25rem; }
+.plans-page :is(button, input):disabled { opacity: .55; cursor: default; }
+
+.plans-toolbar, .plans-notice {
+  border: 1px solid var(--super-admin-border);
+  border-radius: .7rem;
+  padding: .75rem;
+  margin-block-end: 1rem;
+  background: var(--super-admin-surface);
+}
+
+.plans-notice { border-inline-start: 4px solid var(--super-admin-selection); }
+.plans-search, .plans-filter, .plans-pagination > div { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.plans-search { flex: 1; }
+.plans-filter { font-size: .875rem; font-weight: 600; }
+.plans-toolbar input { flex: 1; min-inline-size: 10rem; max-inline-size: 19rem; }
+
+.plans-page :is(input:not([type="checkbox"]), select, textarea) {
+  min-block-size: 2.5rem;
+  max-inline-size: 100%;
+  padding: .45rem .65rem;
+  border: 1px solid var(--super-admin-border);
+  border-radius: .45rem;
+  background: var(--super-admin-background);
+  color: var(--super-admin-primary);
+  font: inherit;
+}
+
+.plans-empty {
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+  padding: 2.5rem 1rem;
+  border: 1px solid var(--super-admin-border);
+  border-radius: .7rem;
+  background: var(--super-admin-surface);
+  color: var(--super-admin-muted);
+  text-align: center;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  min-inline-size: 0;
+  padding: 1rem;
+  border: 1px solid var(--super-admin-border);
+  border-radius: .75rem;
+  background: var(--super-admin-surface);
+  overflow-wrap: anywhere;
+}
+
+.plan-card__header, .plan-card__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: .5rem;
+}
+
+.plan-card h2, .plan-dialog h2 { margin: 0; font: 700 1.35rem/1.2 var(--super-admin-font); }
+.plan-card h3 { margin: 0 0 .4rem; font-size: .95rem; }
+.plan-card p, .plan-features, .plan-limits, .plan-prices { font-size: .875rem; }
+
+.plan-status {
+  flex: none;
+  padding: .2rem .55rem;
+  border: 1px solid #C6D8CC;
+  border-radius: 1rem;
+  background: #F4F7F2;
+  color: #516A5D;
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.plan-status--active { border-color: #79A15A; background: #DBEFAD; color: #29543D; }
+.plan-card__section + .plan-card__section { border-block-start: 1px solid var(--super-admin-border); padding-block-start: .7rem; }
+.plan-prices { display: flex; flex-wrap: wrap; gap: .75rem 1.4rem; padding: .75rem; background: var(--super-admin-background); border-radius: .45rem; }
+.plan-prices, .plan-limits, .plan-features, .plan-prices dd, .plan-limits dd { margin: 0; }
+.plan-prices dd { color: var(--super-admin-metric); font-size: .95rem; font-weight: 700; }
+.plan-features { padding-inline-start: 1.15rem; }
+.plan-features li::marker { color: var(--super-admin-primary); }
+.plan-limits > div { display: flex; justify-content: space-between; gap: .65rem; padding-block: .15rem; }
+.plan-limits dd { color: var(--super-admin-metric); font-weight: 650; text-align: end; }
+.plan-card__actions { justify-content: end; flex-wrap: wrap; margin-block-start: auto; padding-block-start: .5rem; }
+.plans-pagination { padding-block-start: .85rem; font-size: .85rem; }
+
+.plan-dialog {
+  inline-size: min(38rem, calc(100% - 2rem));
+  max-block-size: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--super-admin-border);
+  border-radius: .85rem;
+  background: var(--super-admin-surface);
+  color: var(--super-admin-primary);
+}
+
+.plan-dialog::backdrop { background: var(--super-admin-primary); opacity: .5; }
+.plan-dialog__header, .plan-dialog__footer { display: flex; align-items: center; gap: .6rem; padding: .85rem 1rem; }
+.plan-dialog__header { justify-content: space-between; border-block-end: 1px solid var(--super-admin-border); }
+.plan-dialog__footer { justify-content: end; border-block-start: 1px solid var(--super-admin-border); }
+.plan-dialog__status, .plan-dialog__error { padding: .8rem 1rem; }
+.plan-dialog__error, .plan-field-error { color: var(--super-admin-primary); font-weight: 650; }
+
+.plan-editor {
+  display: grid;
+  gap: .85rem;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.plan-editor-group {
+  display: grid;
+  gap: .65rem;
+  margin: 0;
+  padding: .7rem;
+  border: 1px solid var(--super-admin-border);
+  border-radius: .45rem;
+  min-inline-size: 0;
+}
+
+.plan-editor-group legend { padding-inline: .35rem; font-weight: 700; }
+.plan-editor-group > button { justify-self: start; }
+.plan-editor-group p, .plan-field small { font-size: .8rem; }
+.plan-field { display: grid; gap: .25rem; min-inline-size: 0; font-size: .875rem; }
+.plan-field > span { font-weight: 650; }
+.plan-field :is(input, textarea) { inline-size: 100%; }
+.plan-field textarea { resize: vertical; }
+.plans-page [aria-invalid="true"] { border-color: var(--super-admin-primary); }
+.plan-price-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .55rem; }
+.plan-limit-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5rem, 7rem) auto auto; align-items: end; gap: .45rem; }
+.plan-check { display: flex; align-items: center; align-self: end; gap: .25rem; min-block-size: 2.5rem; font-size: .8rem; }
+.plan-check input { accent-color: var(--super-admin-primary); }
+
+.plan-module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .25rem .75rem; }
+.plan-module-grid .plan-check { gap: .5rem; align-self: start; }
+.plan-module-grid input { inline-size: 1rem; block-size: 1rem; flex: none; }
+.plan-quota-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6rem, 9rem); align-items: center; gap: .4rem .65rem; font-size: .875rem; }
+.plan-quota-row small, .plan-limits dt small { display: block; }
+.plan-quota-row > small { grid-column: 1 / -1; }
+.plan-quota-row input { min-inline-size: 0; }
+.plan-catalog-notes > summary { cursor: pointer; font-weight: 650; }
+.plan-catalog-notes__fields { display: grid; gap: .85rem; margin-block-start: .65rem; }
+
+@media (max-width: 35rem) {
+  .plans-toolbar > *, .plans-toolbar input { max-inline-size: 100%; }
+  .plan-limit-row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .plan-limit-row > :nth-child(2) { grid-column: 1; grid-row: 2; }
+  .plan-limit-row .plan-check { grid-column: 2; grid-row: 2; }
+  .plan-limit-row > button { grid-column: 2; grid-row: 1; justify-self: end; }
+}

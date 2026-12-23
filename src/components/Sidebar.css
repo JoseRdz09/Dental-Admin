@@ -1,0 +1,118 @@
+.admin-sidebar {
+  --accent: var(--super-admin-accent);
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  block-size: 100svh;
+  gap: 2.4rem;
+  padding: 2rem 1.25rem 1.35rem;
+  background: var(--super-admin-primary);
+  color: var(--super-admin-menu-text);
+}
+
+.admin-sidebar__brand { margin: 0 .4rem; white-space: nowrap; }
+
+.admin-sidebar nav { display: flex; flex-direction: column; gap: .45rem; }
+
+.admin-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .8rem .85rem;
+  border: 1px solid #ddeed231;
+  border-radius: .7rem;
+  background: #f8fff314;
+  color: var(--super-admin-menu-secondary);
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.admin-sidebar__link:hover {
+  background: var(--super-admin-metric);
+  color: var(--super-admin-menu-text);
+}
+
+.admin-sidebar__link[aria-current="page"] {
+  border-color: var(--super-admin-selection);
+  background: var(--super-admin-accent);
+  color: var(--super-admin-primary);
+}
+
+.admin-sidebar__calendar {
+  flex: none;
+  inline-size: .95rem;
+  block-size: .95rem;
+  border: 1px solid currentColor;
+  border-block-start-width: 4px;
+  border-radius: .15rem;
+}
+
+.admin-sidebar__plan {
+  flex: none;
+  inline-size: .95rem;
+  block-size: .75rem;
+  border: 1px solid currentColor;
+  border-radius: .15rem;
+  background: linear-gradient(currentColor, currentColor) center 35% / 100% 1px no-repeat;
+}
+
+.admin-sidebar__building {
+  flex: none;
+  inline-size: .95rem;
+  block-size: 1.05rem;
+  border: 1px solid currentColor;
+  border-radius: .15rem;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, currentColor 3px 4px, transparent 4px 5px) center / .45rem .7rem no-repeat;
+}
+
+.admin-sidebar__account {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  margin-block-start: auto;
+  padding: 1.1rem .35rem 0;
+  border-block-start: 1px solid #ddeed230;
+  font-size: .84rem;
+}
+
+.admin-sidebar__account strong, .admin-sidebar__account small { display: block; overflow-wrap: anywhere; }
+.admin-sidebar__account small { margin-block-start: .2rem; color: var(--super-admin-menu-secondary); }
+
+.admin-sidebar__avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  background: var(--super-admin-avatar-background);
+  color: var(--super-admin-avatar-text);
+  border-radius: .65rem;
+  font-weight: 750;
+}
+
+.admin-sidebar__logout {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: .45rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--super-admin-menu-text);
+  cursor: pointer;
+}
+
+.admin-sidebar__logout:hover { text-decoration: underline; }
+.admin-sidebar__logout:disabled { cursor: default; opacity: .55; }
+.admin-sidebar__error { grid-column: 1 / -1; margin: 0; color: #ffd9cc; }
+
+@media (max-width: 62rem) {
+  .admin-sidebar { padding-inline: .8rem; }
+}
+
+@media (max-width: 47rem) {
+  .admin-sidebar { position: static; display: grid; grid-template-columns: 1fr auto; block-size: auto; gap: .75rem; padding: .8rem 1rem; align-items: center; }
+  .admin-sidebar nav { grid-column: 1 / -1; grid-row: 2; flex-direction: row; flex-wrap: wrap; }
+  .admin-sidebar__avatar, .admin-sidebar__account > div { display: none; }
+  .admin-sidebar__account { display: block; margin: 0; padding: 0; border: 0; text-align: end; }
+}

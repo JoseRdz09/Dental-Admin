@@ -1,0 +1,32 @@
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.admin-brand strong { color: var(--accent); }
+
+.admin-brand__mark {
+  display: grid;
+  grid-template-columns: repeat(2, .45rem);
+  place-content: center;
+  gap: .125rem;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 1px solid #ddf3ba70;
+  border-radius: .85rem;
+  background: #ffffff0d;
+}
+
+.admin-brand__mark i {
+  block-size: .45rem;
+  border-radius: 70% 65% 30% 65%;
+  background: var(--accent);
+}
+
+.admin-brand__mark i:nth-child(2) { rotate: 90deg; }
+.admin-brand__mark i:nth-child(3) { rotate: -90deg; }
+.admin-brand__mark i:nth-child(4) { rotate: 180deg; }

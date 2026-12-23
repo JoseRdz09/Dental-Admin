@@ -1,0 +1,41 @@
+.super-admin-layout {
+  --super-admin-primary: #18382D;
+  --super-admin-primary-hover: #163927;
+  --super-admin-accent: #DBEFAD;
+  --super-admin-selection: #79A15A;
+  --super-admin-avatar-background: #D1E6AC;
+  --super-admin-avatar-text: #19372C;
+  --super-admin-metric: #345642;
+  --super-admin-muted: #516A5D;
+  --super-admin-menu-secondary: #C6D8CC;
+  --super-admin-menu-text: #E9F3E5;
+  --super-admin-surface: #fff;
+  --super-admin-background: color-mix(in srgb, var(--super-admin-menu-text) 55%, var(--super-admin-surface));
+  --super-admin-border: color-mix(in srgb, var(--super-admin-menu-secondary) 65%, var(--super-admin-surface));
+  --super-admin-font: 'Segoe UI', system-ui, sans-serif;
+
+  display: grid;
+  grid-template-columns: 14.75rem minmax(0, 1fr);
+  min-block-size: 100svh;
+  background: var(--super-admin-background);
+  color: var(--super-admin-primary);
+  color-scheme: light;
+  font-family: var(--super-admin-font);
+}
+
+.super-admin-layout :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--super-admin-metric);
+  outline-offset: 3px;
+}
+
+.super-admin-layout .admin-sidebar :is(a, button):focus-visible {
+  outline-color: var(--super-admin-selection);
+}
+
+@media (max-width: 62rem) {
+  .super-admin-layout { grid-template-columns: 11.5rem minmax(0, 1fr); }
+}
+
+@media (max-width: 47rem) {
+  .super-admin-layout { display: block; }
+}
